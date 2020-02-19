@@ -11,3 +11,6 @@ I intend to support Windows as the primary platform for everything. Everything i
 Although the launcher has Mac OS X support (in some form), Mac OS X is not really supported for now. Also, the whole graphics api only has a d3d11 implementation so far, so any graphics-application (editor, game client) is not supported on Linux / Mac OS X, although this could be changed by an implementation of Vulcan / OpenGL / Metal for the graphics library, as it is already designes as an abstraction interface.
 
 I will NEVER support web browsers nor mobile platforms like Android or iOS. This is meant to be a native Desktop application, period.
+
+# References
+Obviously, World of Warcraft serves as a huge inspiration in terms of game design as well as technical design. I love the game and it's various expansions a lot.
