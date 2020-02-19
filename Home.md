@@ -1,3 +1,3 @@
 Welcome to the mmo wiki!
 
-Have a look at my [Design Thoughts](https://github.com/Kyoril/mmo/wiki/Design-Thoughts) and the [Frequently Asked Questions](https://github.com/Kyoril/mmo/wiki/Frequently-Asked-Questions)!
+In order to get started, I assume you have read the [Readme](https://github.com/Kyoril/mmo/blob/master/README.md). You might also want to have a look at my [Design Thoughts](https://github.com/Kyoril/mmo/wiki/Design-Thoughts) and the [Frequently Asked Questions](https://github.com/Kyoril/mmo/wiki/Frequently-Asked-Questions) page!
