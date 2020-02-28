@@ -2,7 +2,7 @@
 
 This page will feature, how client authentication works in this project. This project uses SRP6a for authentication, which means, that the password hash is never sent over the network. The generated session key is also never sent to the client nor sent by the client.
 
-# The process
+# Login server authentication
 
 * The client connects to the login server
 * On successful connection, client sends LogonChallenge packet with:
