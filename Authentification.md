@@ -64,3 +64,9 @@ The client hash is important for verifying that the client has a valid session k
 * Both the client and the realm now initialize the packet header encryption for their connection, which makes identifying packet ids and sizes difficult to impossible using packet sniffers.
 
 From here on, the realm and the game client can communicate using the game_protocol library with encryption enabled.
+
+# Possible attacks?
+
+In theory, a client could try to connect to a realm directly. However, in order to do so, he would need to know the current session key which was generated on the last login of that account, and he would need to know this before anouther login attempt is made at the login server for this account. Then, he could bypass the authentication in theory.
+
+A possible solution to this would be to force a session key refresh in intervals of 12-24 hours. Session keys have a huge size and are hard- to nearly impossible to guess, especially in such a short timeframe.
