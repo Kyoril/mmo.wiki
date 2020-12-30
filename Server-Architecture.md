@@ -5,11 +5,13 @@ There are currently three server applications to run the game itself, which are:
 * Realm Server
 * World Server
 
-# Login Server
+![](https://github.com/Kyoril/mmo/blob/develop/doc/MMO_Network.png)
+
+# Login Server / Auth Server
 The login server handles player authentication from the game clients and creates session keys which can be used to authenticate players on realm servers later on.
 The login server also communicates with realm servers to exchange data. Realm servers never ever have direct access to the login server database.
 
-# Realm Server
+# Realm Server / Char Server
 A realm server stores character data and represents a persistent world. It connects to a login server (and needs to authenticate itself there) to verfiy connecting game clients use valid session keys on login.
 A realm server hosts multiple world servers which are connected as clients to the realm as well and handle the actual gameplay. World servers need character data from the realm and may update character data.
 
