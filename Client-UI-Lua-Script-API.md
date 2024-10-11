@@ -1,7 +1,28 @@
 # Summary
 
-The user interface of the game is powered by the Lua scripting language. This page shall offer an API documentation.
+The user interface of the game is powered by the Lua scripting language. This page shall offer an API documentation. The user interface is divided into two sections: The glue screens and the actual Game UI. Glue screens are stuff like the login screen, the realm selection, the character selection and the character creation screen.
 
+# Common things
+
+## Accessing frames in lua
+
+Each frame is automatically exposed as a global variable which is named like the frame name. So if you have the following Xml:
+
+```xml
+<Frame name="MyFrame" ...>
+   <!-- ... -->
+</Frame>
+```
+
+Then you can access it in lua simply using the global "MyFrame":
+
+```lua
+MyFrame:SetText("Hello world!");
+```
+
+Most event callbacks will also provide a reference to the frame as the first argument which will usually be named `self` or `this`.
+
+# Game UI
 # Unit Functions
 
 ## Unit Name Values
