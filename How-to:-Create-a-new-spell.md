@@ -48,3 +48,60 @@ As you see, a spell description contains placeholder strings like `$s0` or `$D`.
 * $M#: The max value of spell effect index #.
 
 More values might follow.
+
+# Casting attributes
+
+![image](https://github.com/user-attachments/assets/f220f929-7f1b-4305-82d5-62174511bd41)
+
+* Cost
+  This tells the game how much using the spell costs the player.
+* Power type
+  This tells the game which resource is used by the spell. This references the Cost property. A cost value of 15 with Power Type Mana means using the spell costs 15 Mana. There are currently 3 power types implemented:
+  * Mana
+    A resource which regenerates slowly over time while the player was not using mana for spells for at least 5 seconds.
+  * Rage
+    A resource which declines over time while not in combat. Each weapon swing will give rage as well as taking damage.
+  * Energy
+    A resource like mana but it regenerates relatively fast, and also while being in combat and using it.
+* Base Level
+  The base level of the spell. Used for spell effect scaling. All spell effect values will take this base level as reference point.
+* Spell Level
+  Level the spell requires to be used.
+* Max Level
+  The maximum player level to which spell effects will scale. Useful to limit automatic spell effect scaling and force the player to get new ranks of the spell in order to further improve it.
+* Cooldown
+  The cooldown time of this spell in milliseconds. So 1500 means 1,5 seconds cooldown.
+* Cast Time
+  The cast time in milliseconds. A value of 0 makes this an instant spell, whereas everything above makes this a castable spell.
+* Duration
+  The duration of auras from this spell in milliseconds. Indicates how long auras will stay on the target.
+* Range
+  The spell range. If set to none, the spell has infinite range. Spell ranges are a separate data entry.
+
+# Interrupt flags
+
+![image](https://github.com/user-attachments/assets/8c850f56-407b-4d7c-9119-0fd0e2049fcf)
+
+* Movement
+  If checked, the spell cast will be interrupted by player movement. The spell will also not be castable as instant cast spell while the player is moving!
+* Auto Attack
+  When the player is being attacked by attack swings, this will interrupt the spell cast if checked.
+* Damage
+  When checked the spell cast will be interrupted on any damage taken.
+* Push Back
+  When checked the spell cast will be pushed back (delayed) when taking damage.
+* Interrupt
+  When checked, the spell cast can be interrupted by an enemy spell with the Interrupt spell effect. If this is not checked, the spell cast can not be interrupted by said enemy spells.
+
+# Attributes
+
+* Channeled
+  When checked, instead of casting the spell the spell will be channelled. The cast time property will then indicate how long the spell will be channeled onthe target.
+* Ranged
+  Indicates that this spell is actually a ranged auto attack spell.
+* On Next Swing
+  Indicates that when activated, the spell effects will be executed on the next attack swing instead of the actual attack swing.
+* Only one Stack Total
+  Indicates that there might only ever be a single stack of this spell on the target.
+* Ability
+  Checked to indicate that this is a player ability spell.
