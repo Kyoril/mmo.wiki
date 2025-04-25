@@ -36,22 +36,27 @@ This document lists all console commands available in the MMO client, organized 
 
 ## Game Master Commands
 
-These commands are available when `MMO_WITH_DEV_COMMANDS` is defined:
+These commands are available when `MMO_WITH_DEV_COMMANDS` is defined and require the player to have an appropriate GM level set on their account:
 
-| Command | Parameters | Description |
-|---------|------------|-------------|
-| `followme` | None | Makes the selected creature follow you. |
-| `faceme` | None | Makes the selected creature face towards you. |
-| `level` | `[<levels>]` | Increases the target's level. Default is 1 level. |
-| `money` | `<amount>` | Increases the target's money. |
-| `createmonster` | `<entry>` | Creates a monster with the specified entry ID. |
-| `destroymonster` | `[<guid>]` | Destroys the selected monster or a monster with the given GUID. |
-| `additem` | `<item_id> [<count>]` | Adds an item to your inventory. Default count is 1. |
-| `worldport` | `<mapid> <x> <y> <z>` | Teleports you to the specified coordinates on the given map. |
-| `speed` | `<value>` | Changes your movement speed. |
-| `summon` | `<playername>` | Summons the specified player to your location. |
-| `port` | `<playername>` | Teleports you to the specified player's location. |
-| `guildcreate` | `<guild_name>` | Creates a new guild with yourself as the leader. |
+| Command | Parameters | Description | Required GM Level |
+|---------|------------|-------------|------------------|
+| `followme` | None | Makes the selected creature follow you. | 1 |
+| `faceme` | None | Makes the selected creature face towards you. | 1 |
+| `level` | `[<levels>]` | Increases the target's level. Default is 1 level. | 2 |
+| `money` | `<amount>` | Increases the target's money. | 2 |
+| `createmonster` | `<entry>` | Creates a monster with the specified entry ID. | 2 |
+| `destroymonster` | `[<guid>]` | Destroys the selected monster or a monster with the given GUID. | 2 |
+| `additem` | `<item_id> [<count>]` | Adds an item to your inventory. Default count is 1. | 2 |
+| `worldport` | `<mapid> <x> <y> <z>` | Teleports you to the specified coordinates on the given map. | 1 |
+| `speed` | `<value>` | Changes your movement speed. | 1 |
+| `summon` | `<playername>` | Summons the specified player to your location. | 2 |
+| `port` | `<playername>` | Teleports you to the specified player's location. | 1 |
+| `guildcreate` | `<guild_name>` | Creates a new guild with yourself as the leader. | 0 |
+
+> **Note:** GM levels can be set using the Login Server's HTTP API with the `/gm-level` endpoint. Different commands require different GM levels as shown above. A player must have at least the specified GM level to execute the corresponding command.
+>
+> - GM Level 1: Basic commands like following, facing, speed adjustments
+> - GM Level 2: Advanced commands like teleportation, level adjustment, money creation, and item creation
 
 ## Console Variables
 
