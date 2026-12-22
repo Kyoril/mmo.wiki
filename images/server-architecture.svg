@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="The client signs in at the login server, talks to the realm server for everything about its character and the community, and to a world node directly for everything that happens in the world." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52606d"/></marker><marker id="hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs>
+<rect width="1200" height="760" rx="14" fill="#ffffff"/>
+<rect x="390" y="30" width="330" height="120" rx="8" fill="none" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="406" y="50" font-size="12" fill="#52606d" text-anchor="start" font-weight="600">Login</text>
+<rect x="410" y="65" width="160" height="60" rx="8" fill="#fff4d6" stroke="#c99a2e" stroke-width="1.5"/>
+<text x="490" y="91" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">Login server</text>
+<text x="490" y="110" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">accounts, realm list</text>
+<path d="M615.0 70 v52 a45.0 9 0 0 0 90 0 v-52" fill="#eef2f6" stroke="#52606d" stroke-width="1.5"/><ellipse cx="660" cy="70" rx="45.0" ry="9" fill="#fff" stroke="#52606d" stroke-width="1.5"/>
+<text x="660" y="108.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">Account DB</text>
+<path d="M572 95 H612" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="390" y="230" width="330" height="370" rx="8" fill="none" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="406" y="250" font-size="12" fill="#52606d" text-anchor="start" font-weight="600">Realm</text>
+<rect x="410" y="265" width="290" height="190" rx="8" fill="#fff4d6" stroke="#c99a2e" stroke-width="1.5"/>
+<text x="555" y="292" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">Realm server</text>
+<text x="555" y="320" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="400">characters and saving</text>
+<text x="555" y="344" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="400">chat, whispers, channels</text>
+<text x="555" y="368" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="400">friends, groups, guilds, mail</text>
+<text x="555" y="392" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="400">shard assignment</text>
+<text x="555" y="416" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="400">login queue</text>
+<path d="M490.0 515 v52 a65.0 9 0 0 0 130 0 v-52" fill="#eef2f6" stroke="#52606d" stroke-width="1.5"/><ellipse cx="555" cy="515" rx="65.0" ry="9" fill="#fff" stroke="#52606d" stroke-width="1.5"/>
+<text x="555" y="553.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="400">Character DB</text>
+<path d="M555 457 V503" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<rect x="870" y="230" width="300" height="450" rx="8" fill="none" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="886" y="250" font-size="12" fill="#52606d" text-anchor="start" font-weight="600">World node pool</text>
+<rect x="890" y="265" width="260" height="118" rx="8" fill="#e3f1e6" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="1020" y="289" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">World node 1</text>
+<rect x="904" y="305" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="960" y="331" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Continent</text>
+<text x="960" y="350" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">shard A</text>
+<rect x="1024" y="305" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="1080" y="331" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Dungeon</text>
+<text x="1080" y="350" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">instance 1</text>
+<rect x="890" y="400" width="260" height="118" rx="8" fill="#e3f1e6" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="1020" y="424" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">World node 2</text>
+<rect x="904" y="440" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="960" y="466" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Continent</text>
+<text x="960" y="485" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">shard B</text>
+<rect x="1024" y="440" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="1080" y="466" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Dungeon</text>
+<text x="1080" y="485" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">instance 2</text>
+<rect x="890" y="535" width="260" height="118" rx="8" fill="#e3f1e6" stroke="#4b8b5b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1020" y="559" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600">World node N</text>
+<rect x="904" y="575" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="960" y="601" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Continent</text>
+<text x="960" y="620" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">shard C</text>
+<rect x="1024" y="575" width="112" height="60" rx="8" fill="#ffffff" stroke="#4b8b5b" stroke-width="1.5"/>
+<text x="1080" y="601" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="600">Dungeon</text>
+<text x="1080" y="620" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">instance 3</text>
+<rect x="30" y="295" width="170" height="90" rx="8" fill="#dbeafe" stroke="#3b6fb6" stroke-width="1.5"/>
+<text x="115" y="335" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="600">Game client</text>
+<text x="115" y="357" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">Windows, macOS</text>
+<path d="M115 293 V95 H408" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="250" y="72" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">1  Sign in (SRP6a)</text>
+<text x="250" y="87" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">TCP 3724</text>
+<path d="M202 340 H408" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="305" y="316" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">2  Character, chat,</text>
+<text x="305" y="331" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600">groups, guild, mail</text>
+<text x="305" y="358" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">TCP 8130</text>
+<path d="M115 387 V640 H868" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#hot)" marker-start="url(#hot)"/>
+<text x="400" y="628" font-size="13" fill="#c2410c" text-anchor="middle" font-weight="600">3  Movement, combat, quests, items</text>
+<text x="400" y="660" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">direct connection, opened with a one-time ticket · TCP 8140</text>
+<path d="M490 263 V127" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="500" y="180" font-size="12" fill="#52606d" text-anchor="start" font-weight="400">session keys, realm registration</text>
+<text x="500" y="196" font-size="12" fill="#52606d" text-anchor="start" font-weight="400">TCP 6279</text>
+<path d="M702 340 H868" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+<text x="795" y="285" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">which player goes</text>
+<text x="795" y="300" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">where, tickets,</text>
+<text x="795" y="315" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">character data</text>
+<text x="795" y="358" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">TCP 6280</text>
+<text x="795" y="374" font-size="12" fill="#52606d" text-anchor="middle" font-weight="400">private network</text>
+<text x="600" y="725" font-size="13" fill="#52606d" text-anchor="middle" font-weight="400">Only the login and realm servers have a database. World nodes keep the world in memory and hand character data back to the realm.</text>
+</svg>
