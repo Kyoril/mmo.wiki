@@ -1,0 +1,1 @@
+[Home](Home) · [Source code](https://github.com/Kyoril/mmo) · [Issues](https://github.com/Kyoril/mmo/issues) · [Discord](https://discord.gg/WQEbswvMZG) · Found a mistake on this page? Please [report it](https://github.com/Kyoril/mmo/issues).

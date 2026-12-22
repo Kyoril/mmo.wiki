@@ -1,67 +1,226 @@
-# Summary
+This page explains how keys and mouse buttons are mapped to game actions, which defaults the client ships, and how to add an action. It is for players who edit bindings by hand and for developers who add new ones.
 
-This page should describe what input bindings are and how you can use and extend them.
+## How it works
 
-# What are input bindings?
+A *binding* is a named action, for example `JUMP`. A *key assignment* connects one key or key combination to one action. Both parts are separate:
 
-Like every game, our game needs to handle player input. Input bindings are a way to define actions which can be triggered by doing actual input like pressing a button on your keyboard or on your mouse.
+- [`Interface/Bindings.xml`](https://github.com/Kyoril/mmo-data/blob/master/Interface/Bindings.xml) defines the actions and their Lua code.
+- `Config/DefaultBindings.cfg` assigns the default keys.
+- `Config/Bindings.cfg` stores the player's own assignments.
 
-Input bindings are only used in the actual game, not in the login screen, realm selection screen or character selection screen.
-
-# Where are input bindings defined?
-
-Your [data folder](https://github.com/Kyoril/mmo-data) has a [Interface/bindings.xml](https://github.com/Kyoril/mmo-data/blob/master/Interface/Bindings.xml) file. This file contains a `<Bindings>` root tag and in that tag there are multiple `<Binding>` tags like so:
-
-```xml
-<Binding name="MOVEFORWARD" description="Move forward" category="MOVEMENT">
-    return function(key, keystate)
-        -- Lua code
-    end
-</Binding>
+```mermaid
+flowchart LR
+    Xml["Bindings.xml<br/>actions"] --> Set["Bindings"]
+    Lua["RegisterBinding()<br/>runtime actions"] --> Set
+    Def["DefaultBindings.cfg"] --> Set
+    User["Bindings.cfg"] --> Set
+    Input["Key or mouse button"] --> Set
+    Set --> Script["Lua handler<br/>function(key, keystate)"]
+    Options["Options dialog"] -->|"SaveBindings()"| User
 ```
 
-As you might have noticed, the file is in the Interface folder. This means that the lua code in the `<Binding>` tag is actually user interface lua. You can use everything in there which you can also use in the `GameUI` section of the user interface.
+Bindings work in the game world only. The login screens do not use them. The class is [`Bindings`](https://github.com/Kyoril/mmo/blob/develop/src/mmo_client/ui/binding.h).
 
-As you see, each Binding has a few properties as well:
+### Load order
 
-* name
-  The name of the input binding in uppercase characters without any spaces. This name will be displayed in the user interface as localized string some day.
-* description
-  A description of what this input action will do when triggered.
-* category
-  A localized category string which is used to group multiple bindings together in the user interface in order for players to find related input bindings more quickly.
+The client loads bindings when the character enters the world:
 
-The lua code is expected to return a function with two arguments:
+1. Actions from `Interface/Bindings.xml`.
+2. Actions that interface modules registered with `RegisterBinding`.
+3. Key assignments from `Config/DefaultBindings.cfg`.
+4. Key assignments from `Config/Bindings.cfg`, if the file exists. They override the defaults.
+5. Default keys of runtime actions, but only where the key is free and the action has no key yet.
 
-* key
-  A string which contains the name of the key. This will be "ESCAPE" for the escape key, "D" for the D key etc. Most of the time you won't really need this.
-* keystate
-  A string which will either be "UP" or "DOWN" and indicates whether this binding was triggered by pressing or releasing the button. Keep in mind that the binding is repeatedly triggered while holding the button down, but only once per button release.
+## Change a key
 
-# Binding to actual buttons
+### In the game
 
-Now there is one last step missing: We have defined input bindings, named them and added code which tells the game what to do when the binding is executed. But how is such a binding actually executed?
+1. Open the game menu and choose the options.
+2. Open the key bindings page.
+3. Select a slot of an action and press the new key or key combination.
+4. Confirm with **Okay**. **Cancel** restores the previous assignments.
 
-Thats where the [Config/DefaultBindings.cfg](https://github.com/Kyoril/mmo-data/blob/master/Config/DefaultBindings.cfg) file comes in place. This is a console command file where each line is an actual console command.
+![Options dialog of the client](images/ui-options.jpg)
+*The options dialog on the login screen. In the game, it also has a page for key bindings.*
 
-As you can see in the sample file linked, it binds keys to input bindings by name like this:
+An action can have several keys. The dialog shows two of them. A key has one action at most.
 
+**Okay** writes the assignments to `Config/Bindings.cfg` in the client's working directory. The file is local to the machine and not stored with the account.
+
+### In the console
+
+`bind <key> <action>` assigns a key for the current stay in the world. **Okay** in the key bindings page also saves it:
+
+```text
+bind F7 TOGGLEWORLDMAP
+bind CTRL-T TARGETNEARESTENEMY
 ```
-bind W MOVEFORWARD
+
+The command exists in the game world only. It reports an error if the action is unknown.
+
+> [!NOTE]
+> `Bindings.cfg` lists assignments, not removals. If you only remove a default key, the default applies again after the next start. Assign the key to another action to replace it permanently.
+
+## Key names
+
+| Group | Names |
+|---|---|
+| Letters and digits | `A` to `Z`, `0` to `9` |
+| Function keys | `F1` to `F24` |
+| Numpad | `NUM-0` to `NUM-9`, `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE` |
+| Navigation | `LEFT`, `RIGHT`, `UP`, `DOWN`, `PAGEUP`, `PAGEDOWN`, `HOME`, `END` |
+| Editing | `SPACE`, `ENTER`, `ESCAPE`, `BACKSPACE`, `TAB`, `INSERT`, `DEL` |
+| Other | `PRINTSCREEN`, `SCROLLLOCK`, `PAUSE` |
+| Mouse | `LMB`, `RMB`, `MMB` |
+| Modifiers | `ALT`, `CTRL` and `SHIFT` as prefixes; `CONTROL` and `SHIFT` as keys of their own |
+
+Prefixes always use the order `ALT-CTRL-SHIFT-`, for example `CTRL-SHIFT-F`. If a combination has no assignment, the client uses the assignment of the plain key.
+
+If you bind a modifier key itself to an action, it no longer forms combinations.
+
+## Default keys
+
+### Movement
+
+| Key | Action | Effect |
+|---|---|---|
+| `W`, `UP` | `MOVEFORWARD` | Move forward |
+| `S`, `DOWN` | `MOVEBACKWARD` | Move backward |
+| `A`, `LEFT` | `TURNLEFT` | Turn left |
+| `D`, `RIGHT` | `TURNRIGHT` | Turn right |
+| `Q` | `STRAFELEFT` | Strafe left |
+| `E` | `STRAFERIGHT` | Strafe right |
+| `SPACE` | `JUMP` | Jump |
+| `R` | `TOGGLEAUTORUN` | Toggle autorun |
+| `DIVIDE` | `TOGGLEWALKRUN` | Toggle walking and running |
+
+### Action bar
+
+| Key | Action | Effect |
+|---|---|---|
+| `1` to `9`, `0` | `ACTIONBUTTON1` to `ACTIONBUTTON10` | Use action buttons 1 to 10 |
+| `CTRL-1` to `CTRL-0` | `ACTIONBUTTON13` to `ACTIONBUTTON22` | Use action buttons 13 to 22 |
+| `SHIFT-1`, `SHIFT-2` | `ACTIONBARPAGE1`, `ACTIONBARPAGE2` | Switch the action bar page |
+
+Assign `ACTIONBUTTON11`, `ACTIONBUTTON12`, `ACTIONBUTTON23` and `ACTIONBUTTON24` in the options if you want keys for them.
+
+### Targeting
+
+| Key | Action | Effect |
+|---|---|---|
+| `TAB` | `TARGETNEARESTENEMY` | Target the nearest enemy |
+| `F1` | `TARGETSELF` | Target yourself |
+| `F2` to `F5` | `TARGETPARTYMEMBER1` to `TARGETPARTYMEMBER4` | Target a party member |
+
+### Interface
+
+| Key | Action | Effect |
+|---|---|---|
+| `ESCAPE` | `TOGGLEGAMEMENU` | Close windows or open the game menu |
+| `C` | `TOGGLECHARACTERWINDOW` | Character window |
+| `P` | `TOGGLESPELLBOOK` | Spell book |
+| `K` | `TOGGLEPROFESSIONS` | Professions |
+| `I` | `TOGGLEINVENTORY` | Inventory |
+| `L` | `TOGGLEQUESTLOG` | Quest log |
+| `N` | `TOGGLETALENTS` | Talents |
+| `G` | `TOGGLEGUILD` | Guild |
+| `O` | `TOGGLEFRIENDS` | Friends |
+| `M` | `TOGGLEWORLDMAP` | World map |
+| `SHIFT-M` | `TOGGLEMINIMAP` | Minimap |
+| `ADD`, `SUBTRACT` | `MINIMAPZOOMIN`, `MINIMAPZOOMOUT` | Zoom the minimap |
+| `V` | `TOGGLENAMEPLATES` | Enemy nameplates |
+| `Y` | `PING` | Place a ping marker at your location for the party |
+| `ENTER` | `OPENCHAT` | Open the chat input |
+| `PAGEUP`, `PAGEDOWN` | `CHATPAGEUP`, `CHATPAGEDOWN` | Scroll the chat |
+| `F6` | Registered by the bug reporter module | Open the bug report window |
+
+`DASH`, `CHATBOTTOM` and `ACTIONBARPAGE2HOLD` have no default key. You can assign one in the options.
+
+## Add an action
+
+### Prerequisites
+
+- A checkout with the `data/client` submodule, see [Getting Started](Getting-Started).
+- A Lua function that performs the action, see [Frame UI](Frame-UI).
+
+### In Bindings.xml
+
+1. Add a `Binding` element to `Interface/Bindings.xml`. Its text is Lua code that returns a function.
+
+   ```xml
+   <Binding name="TOGGLEHELLO" description="Toggle the hello window." category="INTERFACE">
+       return function(key, keystate)
+           if keystate == "DOWN" then
+               HelloFrame_Toggle();
+           end
+       end
+   </Binding>
+   ```
+
+2. Add a default key to `Config/DefaultBindings.cfg`:
+
+   ```text
+   bind H TOGGLEHELLO
+   ```
+
+3. Add the display name to `Localization.txt` of every locale. The key is `BINDING_` followed by the action name:
+
+   ```text
+   (key = "BINDING_TOGGLEHELLO", string = "Toggle hello window")
+   ```
+
+| Attribute | Meaning |
+|---|---|
+| `name` | Unique action name. If a name appears twice, the first one wins |
+| `description` | Shown when no localized name exists |
+| `category` | Group in the options dialog. Existing groups: `MOVEMENT`, `CHAT`, `INTERFACE`, `ACTIONBAR`, `TARGET`. The heading uses the string `KEYBINDING_CAT_<CATEGORY>` |
+
+The handler receives the key name and one of these states:
+
+| `keystate` | Raised |
+|---|---|
+| `DOWN` | Once when the key goes down |
+| `REPEAT` | Repeatedly while the key is held |
+| `UP` | When the key is released |
+
+React to `DOWN` for one-time actions, and to `DOWN` and `UP` for actions that last while the key is held.
+
+### From Lua
+
+An optional interface module can register its action at load time. The action then disappears together with the module.
+
+```lua
+RegisterBinding("TOGGLEHELLO", "Toggle the hello window.", "INTERFACE", function(key, keystate)
+	if (keystate == "DOWN") then
+		HelloFrame_Toggle();
+	end
+end, "H");
 ```
 
-So the "W" key is bound to the "MOVEFORWARD" input binding, so when we hit or release W, the lua code of MOVEFORWARD is actually executed!
+The last argument is the default key.
 
-You can also see that you can bind any number of buttons to the same input binding, because you see that not only the "W" key is bound to MOVEFORWARD, but also the "UP" key (which is the up arrow button). You can use both these buttons to move your character forward.
+### Check the result
 
-However, you can only bind one input binding per key. If you were now to bind another binding to the W key again, the old MOVEFORWARD binding would be replaced with your new binding.
+1. Enter the world and press the key.
+2. Open the key bindings page and check that the action appears in its category.
+3. Look for errors in the [console](Console-Commands) or in `Logs/Client.log`.
 
-As these are console commands, you can dynamically bind keys to commands in the game from the console as well!
+## Lua functions
 
-# Whats missing?
+| Function | Purpose |
+|---|---|
+| `GetKeyBindings()` | Returns the actions |
+| `GetKeysForBinding(name)` | Returns the keys of an action |
+| `GetBindingForKey(key)` | Returns the action of a key |
+| `SetBinding(key, name)` | Assigns a key and returns the action it had before |
+| `UnbindKey(key)` | Removes the assignment of a key |
+| `RegisterBinding(name, description, category, handler, defaultKey)` | Registers an action |
+| `SaveBindings()` | Writes `Config/Bindings.cfg` |
+| `StartKeyCapture(callback)`, `StopKeyCapture()` | Captures the next key press, used by the options dialog |
 
-Whats missing is a separate Bindings.cfg while in the game which allows the user to save his customized keybinds for the game and which is then loaded whenever the game launches. This is something that needs to be done and should even be synchronized with the login servers as you might want to use that same input binding config on multiple machines when playing on the same account.
+## See also
 
-# Summary
-
-After reading this page, you should now be able to understand what input bindings are, where they are located and how actual input buttons are bound to input actions. You should also be able to create new input bindings yourself and bind them.
+- [Console Commands](Console-Commands)
+- [Frame UI](Frame-UI)
+- [UI Lua API](UI-Lua-API)
+- [Client Architecture](Client-Architecture)
