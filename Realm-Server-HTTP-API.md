@@ -5,7 +5,7 @@ This page is the reference for the HTTP API of the realm server. Administrators 
 | Property | Value |
 |---|---|
 | Address | `http://<host>:<port>`, set by `webServer.port` in the [realm server config](Running-a-Local-Server#2-create-the-config-files) |
-| Port | 8092 in the Docker images and in the examples. The generated default config contains 8090 |
+| Port | 8092 by default |
 | Protocol | HTTP without TLS |
 | Authentication | HTTP Basic on every endpoint, with `webServer.user` and `webServer.password` |
 

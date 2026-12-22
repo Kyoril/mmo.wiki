@@ -68,6 +68,7 @@ The command exists in the game world only. It reports an error if the action is 
 | Letters and digits | `A` to `Z`, `0` to `9` |
 | Function keys | `F1` to `F24` |
 | Numpad | `NUM-0` to `NUM-9`, `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE` |
+| Main keyboard | `MINUS`, `PLUS` |
 | Navigation | `LEFT`, `RIGHT`, `UP`, `DOWN`, `PAGEUP`, `PAGEDOWN`, `HOME`, `END` |
 | Editing | `SPACE`, `ENTER`, `ESCAPE`, `BACKSPACE`, `TAB`, `INSERT`, `DEL` |
 | Other | `PRINTSCREEN`, `SCROLLLOCK`, `PAUSE` |
@@ -90,7 +91,7 @@ If you bind a modifier key itself to an action, it no longer forms combinations.
 | `D`, `RIGHT` | `TURNRIGHT` | Turn right |
 | `Q` | `STRAFELEFT` | Strafe left |
 | `E` | `STRAFERIGHT` | Strafe right |
-| `SPACE` | `JUMP` | Jump |
+| `SPACE`, `NUM-0` | `JUMP` | Jump |
 | `R` | `TOGGLEAUTORUN` | Toggle autorun |
 | `DIVIDE` | `TOGGLEWALKRUN` | Toggle walking and running |
 
@@ -99,10 +100,10 @@ If you bind a modifier key itself to an action, it no longer forms combinations.
 | Key | Action | Effect |
 |---|---|---|
 | `1` to `9`, `0` | `ACTIONBUTTON1` to `ACTIONBUTTON10` | Use action buttons 1 to 10 |
+| `MINUS`, `PLUS` | `ACTIONBUTTON11`, `ACTIONBUTTON12` | Use action buttons 11 and 12 |
 | `CTRL-1` to `CTRL-0` | `ACTIONBUTTON13` to `ACTIONBUTTON22` | Use action buttons 13 to 22 |
+| `CTRL-MINUS`, `CTRL-PLUS` | `ACTIONBUTTON23`, `ACTIONBUTTON24` | Use action buttons 23 and 24 |
 | `SHIFT-1`, `SHIFT-2` | `ACTIONBARPAGE1`, `ACTIONBARPAGE2` | Switch the action bar page |
-
-Assign `ACTIONBUTTON11`, `ACTIONBUTTON12`, `ACTIONBUTTON23` and `ACTIONBUTTON24` in the options if you want keys for them.
 
 ### Targeting
 

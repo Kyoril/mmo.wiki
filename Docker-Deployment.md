@@ -161,7 +161,7 @@ The sample also sets the `MYSQL_*` variables for the world node. The world serve
 | `CRASH_REPORT_API_URL` | Project service | Address of the crash report service |
 
 > [!NOTE]
-> The world server image does not contain the Lua scripts from `data/scripts`. If you use [server scripts](Server-Scripting), mount the folder to `/app/data/scripts`.
+> The world server image contains the Lua scripts from `data/scripts`. To use your own [server scripts](Server-Scripting) without building an image, mount a folder to `/app/data/scripts`.
 
 ## Add a world node
 

@@ -156,7 +156,7 @@ Returns `{"status": "SUCCESS"}`. Errors: 404 `ACCOUNT_DOES_NOT_EXIST`, 409 `ACCO
 | `account_name` | Yes | Account name |
 | `reason` | No | At most 256 characters |
 
-Returns `{"status": "SUCCESS"}`. An unknown account name is not reported as an error.
+Returns `{"status": "SUCCESS"}`. Errors: 404 `ACCOUNT_DOES_NOT_EXIST`.
 
 ### GET /gm-level
 

@@ -85,7 +85,8 @@ This example creates a fire bolt that deals damage and then burns the target.
 | Flag | Effect |
 |---|---|
 | Movement | The cast fails when the caster moves. Instant spells can still be cast while moving. |
-| Damage, Auto Attack, Push Back | Stored with the spell, but the server does not evaluate them at present |
+| Damage | The cast or channel ends when the caster takes direct damage. Periodic damage does not interrupt. |
+| Auto Attack, Push Back | Stored with the spell, but the server does not evaluate them at present |
 
 Two rules apply regardless of the flags:
 

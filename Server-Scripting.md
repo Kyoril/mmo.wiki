@@ -6,7 +6,7 @@ This page explains how to script NPCs, bosses, objects and dungeons. It is for c
 |---|---|---|
 | [Triggers](#triggers) | Almost everything: dialog, ambushes, boss phases, doors, escorts, instance logic | No |
 | [Combat scripts](#combat-scripts-in-c) | Boss behavior that triggers cannot express | Yes |
-| [Lua scripts](#lua-scripts) | Not usable for gameplay yet | No |
+| [Lua scripts](#lua-scripts) | Reactions to gossip, quests and object use. Few functions so far | No |
 
 ## Triggers
 
@@ -68,11 +68,16 @@ Data in square brackets is optional.
 | `OnDamaged`, `OnHealed` | It takes damage or healing | |
 | `OnHealthDroppedBelow` | Its health falls below a limit | percent |
 | `OnKilled` | It dies | |
+| `OnKill` | It kills another unit | |
+| `OnDespawn` | The creature is about to leave the world | |
+| `OnAttackSwing` | It performs an auto attack on its victim | |
 | `OnReset` | It leaves combat and returns | |
 | `OnReachedHome` | It is back at its spawn point | |
 | `OnReachedTriggeredTarget` | It reached the target of a `MoveTo` action | |
 | `OnSpellHit` | A spell hits it | spell |
 | `OnSpellCast` | It casts a spell | spell |
+| `OnSpellAuraRemoved` | An aura of a spell left it. Not raised for passive auras or if the aura was only refreshed | [spell] |
+| `OnEmote` | A player within 50 m uses an emote on it | [emote] |
 | `OnInteraction` | A player uses the object | |
 | `OnGossipAction` | A player selects a gossip option of type **Trigger Event** | menu, option |
 | `OnQuestAccept`, `OnQuestReward` | A player accepts or turns in a quest | quest |
@@ -85,9 +90,6 @@ Data in square brackets is optional.
 | `OnEncounterStateChanged` | An encounter changes its state | [encounter], [state] |
 | `OnPlayerLevelUp` | A player reaches a level | [level] |
 | `OnPlayerStandStateChanged` | A player sits down, stands up and so on | [stand state] |
-
-> [!WARNING]
-> The editor also offers `OnDespawn`, `OnKill`, `OnAttackSwing`, `OnSpellAuraRemoved` and `OnEmote`. The server never raises them at present.
 
 ### Actions
 
@@ -208,8 +210,20 @@ RegisterCreatureScript(entryId, scriptTable)
 RegisterObjectScript(entryId, scriptTable)
 ```
 
+The server calls these functions of the table, if they exist:
+
+| Function | Script | Called when |
+|---|---|---|
+| `OnGossipHello(creature, player)` | Creature | A player talks to the creature |
+| `OnGossipSelect(creature, player, optionId)` | Creature | A player selects a gossip option |
+| `OnQuestAccept(creature, player, questId)` | Creature | A player accepts a quest from the creature |
+| `OnQuestComplete(creature, player, questId)` | Creature | A player turns in a quest at the creature |
+| `OnUse(worldObject, player)` | Object | A player uses the object |
+
+The files `example_npc.lua` and `example_object.lua` show both kinds. Their registration is commented out, so they do nothing until you enter an id and enable the last line.
+
 > [!WARNING]
-> The server registers these scripts, but game events do not call their functions at present. A script with `OnGossipHello` or `OnQuestAccept` loads without an error and then has no effect. Use triggers instead.
+> Scripts can only read names and health: `GetName`, `GetHealth` and `GetMaxHealth`, for creatures and players. To change something in the world, use triggers.
 
 The binding is in [lua_script_mgr.cpp](https://github.com/Kyoril/mmo/blob/develop/src/world_server/lua_script_mgr.cpp). Lua in the client's user interface is a different, complete system, see [UI Lua API](UI-Lua-API).
 

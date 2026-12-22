@@ -355,7 +355,7 @@ Loot slots are 1-based.
 | `GUILD_INVITE_DECLINED` | `playerName: string` | A player declined your invitation. |
 | `GUILD_COMMAND_RESULT` | `result: number, playerName: string` | A guild command failed. The value is a `guild_command_result` of [game_protocol.h](https://github.com/Kyoril/mmo/blob/develop/src/shared/game_protocol/game_protocol.h). |
 | `GUILD_LEFT` | - | You left the guild. |
-| `GUILD_REMOVED` | `playerName: string` | You were removed from the guild. The argument is your own name. |
+| `GUILD_REMOVED` | `playerName: string` | You were removed from the guild. The argument is the name of the member who removed you. |
 | `GUILD_ROSTER_UPDATE` | - | The guild data or the member list was updated. |
 | `GUILD_EVENT` | `event: string, arg1: string or nil, arg2: string or nil, arg3: string or nil` | Something happened in the guild. |
 
