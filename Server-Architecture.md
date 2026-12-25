@@ -22,6 +22,13 @@ Signs players in with SRP6a, so passwords never travel over the network (see [Au
 
 The entry point of a realm and the owner of its characters. It loads and saves them, handles everything that reaches across maps (chat, whispers, groups, guilds, friends, mail), and is the only one that decides which shards exist and which player goes where.
 
+Inside, it consists of two parts that only talk through messages:
+
+- **Sessions** hold one client connection each, with its character. They load, save and answer the client.
+- **Services** own what several players share: who is online, groups, guilds, friends, chat channels, shard placement with the login queue, and what concerns the whole realm, such as an announced shutdown.
+
+This separation is what will allow a realm to run as several processes, see [Where this is going](#where-this-is-going). The rules for services and messages are in [docs/realm-services.md](https://github.com/Kyoril/mmo/blob/develop/docs/realm-services.md).
+
 A realm has to be registered at the login server first, see [Running a Local Server](Running-a-Local-Server).
 
 ## World node
@@ -70,6 +77,7 @@ Players are not told about shards. The realm places them by these rules:
 - Whoever joins a group is moved to the shard of the group, but never in combat. This happens while the character walks on, without a loading screen, if clients can reach both nodes directly.
 - When all shards are full and no further one may open, new logins wait in a queue. Players who are already in the game never wait.
 - An empty shard closes after a while. One shard per map always stays open.
+- Half-empty shards merge on their own, and an operator can close a shard or retire a whole node. Players inside see a countdown (10 minutes by default) and may switch early.
 
 By default a map has one shard. This turns sharding, its player limits and the login queue off.
 
@@ -101,7 +109,7 @@ All ports can be configured. The connection between realm and node carries ticke
 
 | What stops | What happens |
 |---|---|
-| A world node | Its players lose the connection and log in again to the remaining nodes, without waiting in the queue. |
+| A world node | Its players return to character selection and log in again to the remaining nodes, without waiting in the queue. Characters are saved about once a minute, so at most that much progress is lost. Whoever was in a dungeon comes out at its entrance. |
 | A client's connection to the node | The player returns to character selection. |
 | The realm server | Everybody on this realm is disconnected. |
 | The login server | Nobody can sign in. Players already in the game are not affected. |
@@ -113,13 +121,39 @@ All ports can be configured. The connection between realm and node carries ticke
 | Shards, assignment and login queue | Done |
 | Direct connection between client and world node | Done |
 | Changing shards without a loading screen | Done |
-| Merging shards and taking nodes out of service, with a notice to the players | Planned |
-| Several realm server processes behind one realm | Planned |
+| Merging shards and taking nodes out of service, with a notice to the players | Done |
+| Realm server divided into sessions and services that talk through messages | Done |
+| Several realm server processes behind one realm | In progress |
+| Services in processes of their own | Later |
 
-The realm server is still one process per realm. The last step removes this limit.
+A realm still runs as one process. The goal is an architecture that can serve about 100,000 players on one realm, given enough hardware. This is what it will look like (**planned**, not available yet):
+
+```mermaid
+flowchart LR
+    C[Game clients] --> W1[Worker 1<br/>sessions]
+    C --> W2[Worker N<br/>sessions]
+    L[Login server] --- H[Hub<br/>all services]
+    H --- W1
+    H --- W2
+    W1 --- W2
+    H -- shards --- N[World nodes]
+    W1 -- characters --- N
+    W2 -- characters --- N
+    C -- game traffic --> N
+    W1 --- D[(Character DB)]
+    W2 --- D
+    H --- D
+```
+
+- A **worker** holds client connections and saves characters. A realm can have any number of them.
+- The **hub** runs the services and controls the shards. There is one per realm.
+- The same program does both. A small realm keeps running as a single process.
+
+Done so far: the links between hub and workers, and between workers. Next, world nodes learn to serve several workers. The design is in [docs/superpowers/specs](https://github.com/Kyoril/mmo/blob/develop/docs/superpowers/specs/2026-12-23-realm-workers-design.md).
 
 # Further reading
 
 - [World shards](https://github.com/Kyoril/mmo/blob/develop/docs/world-shards.md): settings, adding nodes, operation
+- [Services of the realm](https://github.com/Kyoril/mmo/blob/develop/docs/realm-services.md): services, messages, rules
 - [Deployment](https://github.com/Kyoril/mmo/blob/develop/docs/deployment.md): Docker and nightly releases
 - [Protocol versions](https://github.com/Kyoril/mmo/blob/develop/docs/protocol_versions.md)
